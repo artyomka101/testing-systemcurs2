@@ -11,29 +11,12 @@ import { StudentLayout } from "./components/StudentLayout";
 import { AdminLayout } from "./components/AdminLayout";
 import { AdminPage, UserPage, TestManagementPage } from "./pages/AdminPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
-import { useState } from "react";
-import type { Role } from "./types";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-const STORAGE_KEY = "testing-role";
+import { useAuth } from "./context/AuthContext";
 
-function getSavedRole(): Role | null {
-  const saveRole = localStorage.getItem(STORAGE_KEY);
-  return saveRole === "student" || saveRole === "admin" ? saveRole : null;
-}
 
 function App() {
-  const [role, setRole] = useState<Role | null>(getSavedRole);
-
-  function login(newRole: Role) {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.setItem(STORAGE_KEY, newRole);
-    setRole(newRole);
-  }
-
-  function logout() {
-    localStorage.removeItem(STORAGE_KEY);
-    setRole(null);
-  }
+  const {role} = useAuth();
 
   const homePath =
     role === "admin"
@@ -45,8 +28,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to={homePath} replace />} />
-      <Route path="/login" element={<LoginPage role={role} login={login} />} />
-      <Route element={<ProtectedRoute role={role} allowedRole="student" />}>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<ProtectedRoute  allowedRole="student" />}>
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<Navigate to="tests" replace />} />
           <Route path="tests" element={<TestsPage />} />
@@ -57,9 +40,9 @@ function App() {
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute role={role} allowedRole="admin" />}>
+      <Route element={<ProtectedRoute  allowedRole="admin" />}>
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminPage logout={logout} />} />
+          <Route index element={<AdminPage/>} />
           <Route path="users" element={<UserPage />} />
           <Route path="tests" element={<TestManagementPage />} />
         </Route>

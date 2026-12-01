@@ -1,13 +1,14 @@
 import { Navigate, Outlet } from "react-router";
 import type { Role } from "../types";
+import { useAuth } from "../context/AuthContext";
 
 
 type ProtectedRouteProps = {
-    role: Role | null;
     allowedRole: Role;
 };
 
-export function ProtectedRoute({role,allowedRole}: ProtectedRouteProps) {
+export function ProtectedRoute({allowedRole}: ProtectedRouteProps) {
+    const {role} = useAuth();
     if(!role){
         return <Navigate to="/login" replace />;
     }
