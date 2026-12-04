@@ -1,22 +1,4 @@
 import { Link, useParams } from "react-router";
-export function TestsPage() {
-  return (
-    <>
-      <h1>Тестирование</h1>
-      <ul>
-        <li>
-          <Link to="/student/tests/1">Тестирование №1</Link>
-        </li>
-        <li>
-          <Link to="/student/tests/2">Тестирование №2</Link>
-        </li>
-        <li>
-          <Link to="/student/tests/3">Тестирование №3</Link>
-        </li>
-      </ul>
-    </>
-  );
-}
 
 export function StatsPage() {
   return (

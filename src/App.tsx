@@ -1,7 +1,6 @@
 import { Route, Routes, Navigate } from "react-router";
 import { LoginPage } from "./pages/LoginPage";
 import {
-  TestsPage,
   StatsPage,
   ProfilePage,
   TestPage,
@@ -13,6 +12,8 @@ import { AdminPage, UserPage, TestManagementPage } from "./pages/AdminPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
+import { TestsPage } from './pages/TestsPage';
+
 
 
 function App() {
