@@ -3,7 +3,6 @@ import { LoginPage } from "./pages/LoginPage";
 import {
   StatsPage,
   ProfilePage,
-  TestPage,
   StatPage,
 } from "./pages/StudentPage";
 import { StudentLayout } from "./components/StudentLayout";
@@ -13,7 +12,8 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
 import { TestsPage } from './pages/TestsPage';
-
+import { TestRunPage } from './pages/TestRunPage';
+import { ExhibitPage } from './Exhibit/ExhibitPage';
 
 
 function App() {
@@ -30,11 +30,12 @@ function App() {
     <Routes>
       <Route path="/" element={<Navigate to={homePath} replace />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/exhibit" element={<ExhibitPage exhibitId={2} />} />
       <Route element={<ProtectedRoute  allowedRole="student" />}>
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<Navigate to="tests" replace />} />
           <Route path="tests" element={<TestsPage />} />
-          <Route path="tests/:testId" element={<TestPage />} />
+          <Route path="tests/:testId" element={<TestRunPage />} />
           <Route path="stats" element={<StatsPage />} />
           <Route path="stats/:statId" element={<StatPage />} />
           <Route path="profile" element={<ProfilePage />} />

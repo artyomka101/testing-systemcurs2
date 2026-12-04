@@ -1,0 +1,34 @@
+export type QuestionType = "single" | "multiple" | "text";
+
+export type QuestionOption = {
+  id: string;
+  text: string;
+};
+
+export type Question = {
+  id: string;
+  type: QuestionType;
+  title: string;
+  description?: string;
+  points: number;
+  options?: QuestionOption[];
+};
+
+export type TestRun = {
+  id: number;
+  title: string;
+  description: string;
+  questions: Question[];
+};
+
+export type TestHeaderProps = {
+  title: string;
+  description: string;
+};
+
+export type TestFormProps = { questions: Question[] };
+export type QuestionListProps = { questions: Question[] };
+export type QuestionCardProps = {
+  question: Question;
+  number: number;
+};
