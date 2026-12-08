@@ -30,7 +30,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Navigate to={homePath} replace />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/exhibit" element={<ExhibitPage exhibitId={2} />} />
+      <Route path="/exhibit" element={<ExhibitPage exhibitId={4} />} />
       <Route element={<ProtectedRoute  allowedRole="student" />}>
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<Navigate to="tests" replace />} />

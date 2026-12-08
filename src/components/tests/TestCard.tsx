@@ -1,29 +1,36 @@
 import styled from "@emotion/styled";
 import { Link } from "react-router";
 import type { TestItem } from "../../types";
+import { useTheme, type Theme } from "../../context/ThemeContext";
 
-const Card = styled.article`
+const Card = styled.article<{ theme: Theme }>`
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: #fff;
+  background-color: ${({ theme }) => (theme === "dark" ? "#1b1f26" : "#fff")};
   border-radius: 16px;
-  border: 1px solid #dde2e4;
+  border: 1px solid
+    ${({ theme }) => (theme === "dark" ? "#323946" : "#dde2e4")};
   padding: 30px 24px 20px;
   min-height: 290px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 `;
 
-const Title = styled.h2`
+const Title = styled.h2<{ theme: Theme }>`
   margin: 0 0 12px;
   font-size: 23px;
   padding-right: 80px;
+  color: ${({ theme }) => (theme === "dark" ? "#eceef2" : "#111318")};
 `;
 
-const Description = styled.p`
+const Description = styled.p<{ theme: Theme }>`
   font-size: 13px;
   line-height: 1.6;
   margin: 0 0 16px;
   max-width: 530px;
+  color: ${({ theme }) => (theme === "dark" ? "#b8c0cc" : "#111318")};
 `;
 
 const TagRow = styled.div`
@@ -157,10 +164,11 @@ function Icon({ name }: { name: "calendar" | "timer" }) {
 }
 
 export function TestCard({ test }: { test: TestItem }) {
+  const { theme } = useTheme();
   const date = new Date(test.deadline + "T00:00:00").toLocaleDateString("ru-RU");
 
   return (
-    <Card>
+    <Card theme={theme}>
       {test.score !== null && (
         <Ribbon aria-label={`Результат ${test.score} из ${test.maxScore}`}>
           {test.score}
@@ -168,8 +176,8 @@ export function TestCard({ test }: { test: TestItem }) {
         </Ribbon>
       )}
 
-      <Title>{test.title}</Title>
-      <Description>{test.description}</Description>
+      <Title theme={theme}>{test.title}</Title>
+      <Description theme={theme}>{test.description}</Description>
       
       <TagRow>
         {[test.organization, test.direction, test.course, ...test.tags].map((tag) => (
