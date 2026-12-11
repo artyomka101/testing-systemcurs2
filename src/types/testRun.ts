@@ -32,3 +32,28 @@ export type QuestionCardProps = {
   question: Question;
   number: number;
 };
+
+
+export type ChoiseAnswerProps = {
+  questionId: string;
+  type: "single" | "multiple";
+  options: QuestionOption[];
+};
+
+export type AnswerOptionProps = {
+  type: "radio" | "checkbox";
+  name: string;
+  value: string;
+  text: string;
+};
+
+export type TextAnswerProps = {
+  questionId: string;
+};
+
+
+export type TestAnwer = {
+  questionId: string;
+  values: string[];
+  
+}

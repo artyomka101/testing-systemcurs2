@@ -1,10 +1,12 @@
-import type { QuestionCardProps } from '../../types/testRun';
-import styled from '@emotion/styled';
+import type { QuestionCardProps } from "../../types/testRun";
+import styled from "@emotion/styled";
+import { ChoiseAnswer } from "./ChoiseAnswer";
+import { TextAnswer } from "./TextAnswer";
 
 const taggg = {
-  single: 'Один вариант',
-  multiple: 'Несколько вариантов',
-  text: 'Свой ответ',
+  single: "Один вариант",
+  multiple: "Несколько вариантов",
+  text: "Свой ответ",
 };
 
 const Description = styled.p`
@@ -37,28 +39,51 @@ const Meta = styled.div`
   }
 `;
 
-const Card = styled.section`
+const Card = styled.fieldset`
   background: #f8f9fb;
   border: 1px solid #e6e8eb;
   border-radius: 12px;
   box-shadow: 0 1px 2px #11131806;
   padding: 20px;
   min-width: 0;
+
+
+  legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    top: -1px;
+    left: -1px;
+    overflow: hidden;
+  }
 `;
 
 export function QuestionCard({ question, number }: QuestionCardProps) {
   return (
     <Card>
+      <legend>
+        Вопрос {number} : {question.title}
+      </legend>
       <Meta>
         <Badge>№{number}</Badge>
         <Badge>{taggg[question.type]}</Badge>
         <Badge>Баллы: {question.points}</Badge>
       </Meta>
 
-      <Title>{question.title}</Title>
+      <Title id={"title-" + question.id}>{question.title}</Title>
 
       {question.description && (
         <Description>{question.description}</Description>
+      )}
+
+      {question.type === "text" ? (
+        <TextAnswer questionId={question.id} />
+      ) : (
+        <ChoiseAnswer
+          questionId={question.id}
+          type={question.type}
+          options={question.options ?? []}
+        />
       )}
     </Card>
   );
