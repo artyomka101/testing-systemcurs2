@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router';
 import { TestHeader } from '../components/testRun/TestHeader';
 import { TestForm } from '../components/testRun/TestForm';
+import { TestTimer } from '../components/testRun/TextTimer';
 import { testRuns } from '../data/testRun';
+
 
 
 export function TestRunPage() {
@@ -16,8 +18,9 @@ export function TestRunPage() {
     );
   }
   return (
-    <>
+   <>
       <TestHeader title={test.title} description={test.description} />
+      <TestTimer time="10:00" />
       <TestForm questions={test.questions} />
     </>
   );

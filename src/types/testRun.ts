@@ -57,3 +57,6 @@ export type TestAnwer = {
   values: string[];
   
 }
+export type TestTimerProps = {
+  time: string;
+};
