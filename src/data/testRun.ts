@@ -7,6 +7,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q1",
       type: "single",
       points: 2,
+      correctAnswers: ["1"],
       title: "Как объявить переменную, значение которой можно переназначать?",
       options: [
         {
@@ -27,6 +28,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q2",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие значения имеют тип boolean?",
       options: [
         {
@@ -51,6 +53,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q3",
       type: "text",
       points: 2,
+      correctAnswers: ["map"],
       title:
         "Какой метод массива создаёт новый массив, преобразуя каждый элемент?",
       description: "Введите название метода без точки и скобок.",
@@ -59,6 +62,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q4",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие методы изменяют исходный массив?",
       options: [
         {
@@ -85,6 +89,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q1",
       type: "single",
       points: 2,
+      correctAnswers: ["1"],
       title: "Что такое компонент React?",
       options: [
         {
@@ -105,6 +110,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q2",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие утверждения о props верны?",
       options: [
         {
@@ -129,6 +135,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q3",
       type: "text",
       points: 2,
+      correctAnswers: ["useState"],
       title: "Как называется хук для хранения состояния в React?",
       description: "Введите название хука без скобок.",
     },
@@ -136,6 +143,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q4",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "4"],
       title: "Какие значения подходят для key в изменяемом списке?",
       options: [
         {
@@ -162,6 +170,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q1",
       type: "single",
       points: 2,
+      correctAnswers: ["1"],
       title: "Какой компонент отображает дочерний маршрут?",
       options: [
         {
@@ -182,6 +191,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q2",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие утверждения о Link верны?",
       options: [
         {
@@ -206,6 +216,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q3",
       type: "text",
       points: 2,
+      correctAnswers: ["useParams"],
       title: "Какой хук возвращает параметры динамического маршрута?",
       description: "Введите название хука без скобок.",
     },
@@ -213,6 +224,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q4",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие пути содержат динамический параметр?",
       options: [
         {
@@ -239,6 +251,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q1",
       type: "single",
       points: 2,
+      correctAnswers: ["1"],
       title: "Какой тип описывает логическое значение в TypeScript?",
       options: [
         {
@@ -259,6 +272,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q2",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие объявления описывают массив строк?",
       options: [
         {
@@ -283,6 +297,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q3",
       type: "text",
       points: 2,
+      correctAnswers: ["type"],
       title:
         "Какое ключевое слово используется для объявления псевдонима типа?",
       description: "Введите одно ключевое слово.",
@@ -291,6 +306,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q4",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "2", "4"],
       title: "Что можно описать с помощью type?",
       options: [
         {
@@ -317,6 +333,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q1",
       type: "single",
       points: 2,
+      correctAnswers: ["1"],
       title: "Какой элемент обозначает основное содержимое страницы?",
       options: [
         {
@@ -337,6 +354,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q2",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие элементы имеют семантическое значение?",
       options: [
         {
@@ -361,6 +379,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q3",
       type: "text",
       points: 2,
+      correctAnswers: ["for"],
       title: "Какой атрибут связывает label с полем по его id в обычном HTML?",
       description: "Введите имя атрибута HTML, не JSX.",
     },
@@ -368,6 +387,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q4",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "3"],
       title: "Какие утверждения о заголовках верны?",
       options: [
         {
@@ -394,6 +414,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q1",
       type: "single",
       points: 2,
+      correctAnswers: ["1"],
       title: "Как включить Flexbox для контейнера?",
       options: [
         {
@@ -414,6 +435,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q2",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "2", "4"],
       title: "Какие свойства применяются к flex-контейнеру?",
       options: [
         {
@@ -438,6 +460,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q3",
       type: "text",
       points: 2,
+      correctAnswers: ["gap"],
       title: "Какое свойство задаёт расстояние между flex-элементами?",
       description: "Введите имя CSS-свойства.",
     },
@@ -445,6 +468,7 @@ const questionsByTest: Record<number, Question[]> = {
       id: "q4",
       type: "multiple",
       points: 3,
+      correctAnswers: ["1", "2", "4"],
       title: "Какие утверждения о Flexbox верны?",
       options: [
         {
@@ -467,7 +491,6 @@ const questionsByTest: Record<number, Question[]> = {
     },
   ],
 };
-
 export const testRuns: TestRun[] = tests.map((test) => ({
   id: test.id,
   title: test.title,

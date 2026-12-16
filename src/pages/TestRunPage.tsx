@@ -21,7 +21,7 @@ export function TestRunPage() {
    <>
       <TestHeader title={test.title} description={test.description} />
       <TestTimer time="10:00" />
-      <TestForm questions={test.questions} />
+      <TestForm key={test.id} test={test} />
     </>
   );
 }

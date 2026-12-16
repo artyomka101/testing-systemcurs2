@@ -12,6 +12,7 @@ export type Question = {
   description?: string;
   points: number;
   options?: QuestionOption[];
+  correctAnswers: string[];
 };
 
 export type TestRun = {
@@ -26,7 +27,7 @@ export type TestHeaderProps = {
   description: string;
 };
 
-export type TestFormProps = { questions: Question[] };
+export type TestFormProps = { test: TestRun };
 export type QuestionListProps = { questions: Question[] };
 export type QuestionCardProps = {
   question: Question;
@@ -59,4 +60,10 @@ export type TestAnwer = {
 }
 export type TestTimerProps = {
   time: string;
+};
+
+export type TestResult = {
+  testId: number;
+  score: number;
+  maxScore: number;
 };
