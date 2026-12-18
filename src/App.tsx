@@ -2,7 +2,6 @@ import { Route, Routes, Navigate } from "react-router";
 import { LoginPage } from "./pages/LoginPage";
 import {
   StatsPage,
-  ProfilePage,
 } from "./pages/StudentPage";
 import { StudentLayout } from "./components/StudentLayout";
 import { AdminLayout } from "./components/AdminLayout";
@@ -14,6 +13,7 @@ import { TestsPage } from './pages/TestsPage';
 import { TestRunPage } from './pages/TestRunPage';
 import { ExhibitPage } from './Exhibit/ExhibitPage';
 import { TestResultPage } from "./pages/TestResultPage";
+import ProfilePage from "./pages/ProfilePage";
 
 
 

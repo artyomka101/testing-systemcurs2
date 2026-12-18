@@ -49,6 +49,7 @@ export function calculateResult(
   let maxScore = 0;
 
   for (const question of test.questions) {
+    maxScore += question.points;
     const answer = answers.find((item) => item.questionId === question.id);
     if(answer && isAnswerCorrect(question, answer.values)) {
       score += question.points
